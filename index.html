@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Allergen Site Builder</title>
+    <meta name="theme-color" content="#311b4f"/>
+    <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container head-wrap">
+        <div class="brand">
+          <span class="logo-dot"></span>
+          <span class="brand-title">Allergen Site Builder</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>1) Restaurant</h2>
+        <div class="grid">
+          <div>
+            <label class="label" for="brandName">Restaurant name</label>
+            <input id="brandName" class="input" placeholder="Cafe Tu Tu Tango" />
+          </div>
+          <div class="colors">
+            <div><span>Dark Purple</span><input id="colorPurple" type="color" value="#311b4f" /></div>
+            <div><span>Dark Yellow</span><input id="colorYellow" type="color" value="#b58b00" /></div>
+            <div><span>Dark Red</span><input id="colorRed" type="color" value="#8b1c1c" /></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>2) Menu grid</h2>
+        <div class="toolbar">
+          <button id="addRow" class="btn" type="button">+ Add Row</button>
+          <button id="delRow" class="btn" type="button">– Delete Selected Row</button>
+          <button id="toggleCategory" class="btn" type="button">Mark/Unmark as Category</button>
+          <div class="sp"></div>
+          <button id="downloadXlsx" class="btn" type="button">Export File (.xlsx)</button>
+        </div>
+
+        <div class="keybar-inline">
+          <span class="key-label">Key:</span>
+          <span class="chip chip-red">Red X</span><span class="key-desc">can be modified to avoid allergen</span>
+          <span class="sep">•</span>
+          <span class="chip chip-blue">Blue X</span><span class="key-desc">contains allergen due to cross contamination</span>
+          <span class="sep">•</span>
+          <span class="chip chip-black">Black X</span><span class="key-desc">cannot be modified to avoid allergen</span>
+        </div>
+
+        <div class="sheet-wrap">
+          <table id="sheet" class="sheet" aria-label="Spreadsheet">
+            <thead>
+              <tr>
+                <th>Item / Category</th>
+                <th>Dairy</th><th>Eggs</th><th>Fish</th><th>Shellfish</th><th>Tree Nuts</th><th>Peanuts</th><th>Wheat / Gluten</th><th>Soy</th><th>Sesame</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">© <span id="year"></span> Allergen Site Builder</footer>
+
+    <script>
+      window.COMMON_ALLERGENS = ["Dairy","Eggs","Fish","Shellfish","Tree Nuts","Peanuts","Wheat / Gluten","Soy","Sesame"];
+    </script>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
